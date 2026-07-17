@@ -15,15 +15,16 @@ const TECH_STACK = [
 
 export default function About() {
   const sectionRef = useIntersectionObserver();
+  const leftRef = useIntersectionObserver({ threshold: 0.2 });
   const statsRef = useIntersectionObserver({ threshold: 0.2 });
 
   return (
     <section className="about section" id="about">
       <div className="about__inner" ref={sectionRef}>
-        <div className="about__left reveal-left" ref={sectionRef}>
+        <div className="about__left reveal-left" ref={leftRef}>
           <div className="about__avatar-wrapper">
             <img
-              src="https://avatars.githubusercontent.com/u/174016778?v=4"
+              src="/portfolio/image.png"
               alt="Diya Choudhuri"
               className="about__avatar"
               loading="lazy"
