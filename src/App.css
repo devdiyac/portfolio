@@ -1,0 +1,30 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Section dividers — subtle gradient waves */
+main > section + section {
+  position: relative;
+}
+
+main > section + section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsla(265, 60%, 50%, 0.15),
+    hsla(185, 60%, 50%, 0.15),
+    transparent
+  );
+}
+
+/* Ensure smooth scrolling behavior for anchor links */
+html {
+  scroll-padding-top: var(--nav-height);
+}

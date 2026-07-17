@@ -1,0 +1,292 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Ambient gradient orbs */
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__orb--1 {
+  width: 500px;
+  height: 500px;
+  background: hsla(265, 80%, 55%, 0.12);
+  top: -10%;
+  right: -5%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero__orb--2 {
+  width: 400px;
+  height: 400px;
+  background: hsla(185, 80%, 55%, 0.08);
+  bottom: -10%;
+  left: -5%;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+/* Content */
+.hero__content {
+  position: relative;
+  z-index: var(--z-base);
+  text-align: center;
+  max-width: 800px;
+  padding: 0 var(--space-xl);
+}
+
+.hero__greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  opacity: 0;
+  animation: fadeInDown 0.6s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.hero__wave {
+  font-size: var(--fs-2xl);
+  display: inline-block;
+  animation: wave 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+}
+
+.hero__greeting-text {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--accent-cyan);
+  letter-spacing: var(--ls-wide);
+}
+
+/* Name - letter by letter */
+.hero__name {
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  margin-bottom: var(--space-lg);
+  perspective: 500px;
+}
+
+.hero__letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Tagline */
+.hero__tagline {
+  font-size: clamp(var(--fs-lg), 3vw, var(--fs-2xl));
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-lg);
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+  animation-delay: 1.3s;
+}
+
+.hero__tagline-sep {
+  display: inline-block;
+  margin: 0 var(--space-sm);
+  color: var(--text-tertiary);
+  font-weight: var(--fw-light);
+}
+
+/* Description */
+.hero__description {
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  max-width: 550px;
+  margin: 0 auto var(--space-2xl);
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+  animation-delay: 1.5s;
+}
+
+/* Action Buttons */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+  animation-delay: 1.7s;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__btn--primary {
+  background: var(--gradient-primary);
+  color: var(--text-primary);
+  box-shadow: 0 0 25px hsla(265, 80%, 60%, 0.25);
+}
+
+.hero__btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 40px hsla(265, 80%, 60%, 0.4);
+}
+
+.hero__btn--primary svg {
+  transition: transform var(--transition-base);
+}
+
+.hero__btn--primary:hover svg {
+  transform: translateX(4px);
+}
+
+.hero__btn--secondary {
+  color: var(--text-primary);
+  border: 1px solid hsla(265, 50%, 50%, 0.4);
+  background: hsla(265, 30%, 20%, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.hero__btn--secondary:hover {
+  border-color: var(--accent-violet);
+  background: hsla(265, 40%, 25%, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px hsla(265, 80%, 60%, 0.15);
+}
+
+.hero__btn--resume {
+  color: var(--text-primary);
+  border: 1px solid hsla(185, 90%, 55%, 0.3);
+  background: hsla(185, 90%, 55%, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.hero__btn--resume:hover {
+  border-color: var(--accent-cyan);
+  background: hsla(185, 90%, 55%, 0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px hsla(185, 90%, 55%, 0.2);
+}
+
+.hero__btn--resume svg {
+  transition: transform var(--transition-base);
+}
+
+.hero__btn--resume:hover svg {
+  transform: translateY(2px);
+}
+
+/* Scroll Indicator */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+  animation-delay: 2.2s;
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  transition: color var(--transition-base);
+}
+
+.hero__scroll-indicator:hover {
+  color: var(--text-secondary);
+}
+
+.hero__scroll-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero__scroll-wheel {
+  width: 3px;
+  height: 8px;
+  background: currentColor;
+  border-radius: var(--radius-full);
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheel 2s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0% { opacity: 1; top: 6px; }
+  100% { opacity: 0; top: 20px; }
+}
+
+.hero__scroll-text {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero__content {
+    padding: 0 var(--space-md);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__orb--1 {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero__orb--2 {
+    width: 250px;
+    height: 250px;
+  }
+}
